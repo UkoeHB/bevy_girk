@@ -9,6 +9,7 @@ use std::hash::Hasher;
 //-------------------------------------------------------------------------------------------------------------------
 
 /// Random 64-bit number generator (cryptographically secure, deterministic from seed).
+#[derive(Debug, Clone)]
 pub struct Rand64
 {
     cached_hasher : SipHasher24,

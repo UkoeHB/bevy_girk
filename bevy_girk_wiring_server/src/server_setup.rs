@@ -147,7 +147,7 @@ pub fn prepare_game_app_replication(game_app: &mut App, mutations_timeout: Durat
         //<-- GameFwSet::End {girk}: dispatch server messages to replicon
         //<-- ServerSet::Send {replicon}: dispatch replication messages and server messages to renet
         //<-- RenetSend {renet}: dispatch network packets to clients
-        .configure_sets(PostUpdate, GameFwSet::End)
+        .configure_sets(PostUpdate, GameFwSet::End.before(bevy_replicon::prelude::ServerSet::Send))
         //log server events and errors
         //- note that these will be logged out of order, since we need to collect both receive and send events and errors
         .add_systems(Last, (log_server_events, log_transport_errors).chain());
@@ -187,7 +187,7 @@ pub fn prepare_girk_game_app(game_app: &mut App, config: GirkServerConfig) -> Re
     prepare_game_app_framework(game_app, config.clients, config.config);
     prepare_game_app_replication(
         game_app,
-        Duration::from_secs((config.game_server_config.timeout_secs * 2).min(1i32) as u64),
+        Duration::from_secs((config.game_server_config.timeout_secs * 2).max(1i32) as u64),
     );
     prepare_game_app_network(game_app, config.resend_time, config.game_server_config, config.client_counts)
 }

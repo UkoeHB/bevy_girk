@@ -97,7 +97,7 @@ fn handle_game_instance_report(w: &mut World, report: GameInstanceReport) -> Opt
 
 fn monitor_local_game_reports(w: &mut World)
 {
-    let reports = w.resource_mut::<LocalGameManager>().reports();
+    let reports = w.resource_mut::<LocalGameManager>().instance_reports();
     for report in reports
     {
         if let Some(bad_game) = handle_game_instance_report(w, report) {
@@ -242,7 +242,7 @@ impl LocalGameManager
         self.last_game = Some(last);
     }
 
-    fn reports(&mut self) -> Vec<GameInstanceReport>
+    fn instance_reports(&mut self) -> Vec<GameInstanceReport>
     {
         let mut reports = Vec::default();
         if let Some(game) = &mut self.current_game {
